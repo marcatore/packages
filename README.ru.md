@@ -45,4 +45,27 @@ marcatore plan
 
 ## Управление службой
 
-`opkg` сохраняет локальные изменения в `/opt/etc/marcatore.conf`. Для остановки и перезапуска используйте `marcatore stop` и `marcatore restart`. Для удаления выполните `opkg remove marcatore-keenetic`.
+`opkg` сохраняет локальные изменения в `/opt/etc/marcatore.conf`.
+
+Остановить службу
+
+```sh
+marcatore stop
+```
+
+Перезапустить службу
+
+```sh
+marcatore restart
+```
+
+Удалить пакет
+
+```sh
+opkg remove marcatore-keenetic
+```
+
+## [Лицензии](LICENSE.md)
+
+- Код пакета: [MPL 2.0](LICENSES/MPL-2.0.txt)
+- Документация © Marcatore: [CC BY 4.0](LICENSES/CC-BY-4.0.txt)

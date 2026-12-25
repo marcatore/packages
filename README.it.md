@@ -45,4 +45,27 @@ marcatore plan
 
 ## Comandi del servizio
 
-`opkg` conserva le modifiche locali a `/opt/etc/marcatore.conf`. Usa `marcatore stop` o `marcatore restart` per arrestare o riavviare il servizio. Per rimuoverlo, esegui `opkg remove marcatore-keenetic`.
+`opkg` conserva le modifiche locali a `/opt/etc/marcatore.conf`.
+
+Arrestare il servizio
+
+```sh
+marcatore stop
+```
+
+Riavviare il servizio
+
+```sh
+marcatore restart
+```
+
+Disinstallare il pacchetto
+
+```sh
+opkg remove marcatore-keenetic
+```
+
+## [Licenze](LICENSE.md)
+
+- Codice del pacchetto: [MPL 2.0](LICENSES/MPL-2.0.txt)
+- Documentazione © Marcatore: [CC BY 4.0](LICENSES/CC-BY-4.0.txt)

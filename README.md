@@ -45,4 +45,27 @@ marcatore plan
 
 ## Service commands
 
-`opkg` preserves local changes to `/opt/etc/marcatore.conf`. Use `marcatore stop` or `marcatore restart` to control the service. To uninstall, run `opkg remove marcatore-keenetic`.
+`opkg` preserves local changes to `/opt/etc/marcatore.conf`.
+
+Stop the service
+
+```sh
+marcatore stop
+```
+
+Restart the service
+
+```sh
+marcatore restart
+```
+
+Uninstall the package
+
+```sh
+opkg remove marcatore-keenetic
+```
+
+## [Licenses](LICENSE.md)
+
+- Package code: [MPL 2.0](LICENSES/MPL-2.0.txt)
+- Documentation © Marcatore: [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
