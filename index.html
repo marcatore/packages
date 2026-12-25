@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcatore for Keenetic</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<nav aria-label="Language">
+  <a lang="en" hreflang="en" href="./" aria-current="page">English</a>
+  <a lang="it" hreflang="it" href="./it/">Italiano</a>
+  <a lang="ru" hreflang="ru" href="./ru/">Русский</a>
+</nav>
+<main>
+<h1>Marcatore for Keenetic</h1>
+<p>Marcatore routes IPv4 traffic from LAN clients on <code>br+</code> bridges according to DSCP tags. In KeeneticOS, create a policy named <code>DSCP-7</code> to route traffic tagged 7. Any client that sets DSCP can use it. The package does not create VPNs or change the default route.</p>
+<h2>Routing rules</h2>
+<p>Only Pool 2 tags (3, 7, 11, …, 63) are handled. DSCP 0 and IPv6 are untouched. KeeneticOS controls fallback routes. Remove the backup WAN from the policy if traffic must never use it.</p>
+<p>With the service and firewall running, a missing or renamed policy blocks its tag. If RCI data cannot be read, all Pool 2 tags are blocked. Rules are checked every five seconds and when <code>mangle</code> is rebuilt. Blocking is not guaranteed before startup, during upgrades or after stopping or removing the service.</p>
+<h2>Requirements</h2>
+<p>You need local RCI at <code>127.0.0.1:79</code> and iptables with <code>mangle</code>, <code>dscp</code>, <code>comment</code>, <code>conntrack</code>, <code>connmark</code>, <code>MARK</code> and <code>CONNMARK</code>. <code>opkg</code> installs BusyBox, curl and jq. Architecture <code>all</code> means no native binaries, not support for every router.</p>
+<h2>Install</h2>
+<p>Run these commands in the Entware shell. Skip the first line if the feed is already configured. Do not install over a manual DSCPMark setup: it shares the chains and PID file. The installer rejects <code>/opt/etc/dscpmark/lan.sh</code> and does not migrate it.</p>
+<pre><code>echo 'src/gz marcatore https://marcatore.github.io/packages/keenetic' &gt; /opt/etc/opkg/marcatore.conf
+opkg update &amp;&amp; opkg install marcatore-keenetic
+marcatore diagnose
+marcatore plan</code></pre>
+<p>The service starts disabled. Check the policy list, then start the service and enable it at boot. Expect <code>Watcher running</code>.</p>
+<pre><code>marcatore start &amp;&amp; sed -i 's/^ENABLED=0$/ENABLED=1/' /opt/etc/marcatore.conf
+marcatore status</code></pre>
+<h2>Update</h2>
+<pre><code>opkg update &amp;&amp; opkg upgrade marcatore-keenetic
+marcatore version
+marcatore status
+marcatore plan</code></pre>
+<h2>Service commands</h2>
+<p><code>opkg</code> preserves local changes to <code>/opt/etc/marcatore.conf</code>. Use <code>marcatore stop</code> or <code>marcatore restart</code> to control the service. To uninstall, run <code>opkg remove marcatore-keenetic</code>.</p>
+</main>
+<footer><a href="./keenetic/Packages">Package index</a> · <a href="./keenetic/SHA256SUMS">SHA-256</a></footer>
+</body>
+</html>

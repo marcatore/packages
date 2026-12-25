@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcatore per Keenetic</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav aria-label="Lingua">
+  <a lang="en" hreflang="en" href="../">English</a>
+  <a lang="it" hreflang="it" href="../it/" aria-current="page">Italiano</a>
+  <a lang="ru" hreflang="ru" href="../ru/">Русский</a>
+</nav>
+<main>
+<h1>Marcatore per Keenetic</h1>
+<p>Marcatore instrada il traffico IPv4 dei client LAN sui bridge <code>br+</code> in base ai valori DSCP. In KeeneticOS crea una politica chiamata <code>DSCP-7</code> per il traffico con valore 7. Puoi usare qualsiasi client che imposti il DSCP. Il pacchetto non crea VPN e non cambia la rotta predefinita.</p>
+<h2>Regole di instradamento</h2>
+<p>Il servizio gestisce solo i valori del Pool 2 (3, 7, 11, …, 63). Non modifica DSCP 0 né IPv6. KeeneticOS gestisce le connessioni di riserva. Rimuovi la WAN di riserva dalla politica se il traffico non deve mai usarla.</p>
+<p>Quando il servizio e il firewall sono attivi, se una politica manca o cambia nome, il traffico con il relativo valore viene bloccato. Se i dati RCI non sono leggibili, il blocco riguarda tutto il Pool 2. Il servizio verifica le regole ogni cinque secondi e alla ricostruzione di <code>mangle</code>. Il blocco non è garantito prima dell’avvio, durante gli aggiornamenti o dopo l’arresto o la rimozione del servizio.</p>
+<h2>Requisiti</h2>
+<p>Servono RCI locale su <code>127.0.0.1:79</code> e iptables con <code>mangle</code>, <code>dscp</code>, <code>comment</code>, <code>conntrack</code>, <code>connmark</code>, <code>MARK</code> e <code>CONNMARK</code>. <code>opkg</code> installa BusyBox, curl e jq. L’architettura <code>all</code> indica l’assenza di binari nativi, non la compatibilità con ogni router.</p>
+<h2>Installazione</h2>
+<p>Esegui i comandi nella shell di Entware. Salta la prima riga se il repository è già configurato. Non installare il pacchetto sopra una versione manuale di DSCPMark: usa le stesse catene e lo stesso file PID. Se esiste <code>/opt/etc/dscpmark/lan.sh</code>, l’installazione si interrompe senza migrazione.</p>
+<pre><code>echo 'src/gz marcatore https://marcatore.github.io/packages/keenetic' &gt; /opt/etc/opkg/marcatore.conf
+opkg update &amp;&amp; opkg install marcatore-keenetic
+marcatore diagnose
+marcatore plan</code></pre>
+<p>Dopo l’installazione il servizio è disattivato. Controlla l’elenco delle politiche, poi avvia il servizio e abilita l’avvio automatico. Dovresti vedere <code>Watcher running</code>.</p>
+<pre><code>marcatore start &amp;&amp; sed -i 's/^ENABLED=0$/ENABLED=1/' /opt/etc/marcatore.conf
+marcatore status</code></pre>
+<h2>Aggiornamento</h2>
+<pre><code>opkg update &amp;&amp; opkg upgrade marcatore-keenetic
+marcatore version
+marcatore status
+marcatore plan</code></pre>
+<h2>Comandi del servizio</h2>
+<p><code>opkg</code> conserva le modifiche locali a <code>/opt/etc/marcatore.conf</code>. Usa <code>marcatore stop</code> o <code>marcatore restart</code> per arrestare o riavviare il servizio. Per rimuoverlo, esegui <code>opkg remove marcatore-keenetic</code>.</p>
+</main>
+<footer><a href="../keenetic/Packages">Indice dei pacchetti</a> · <a href="../keenetic/SHA256SUMS">SHA-256</a></footer>
+</body>
+</html>

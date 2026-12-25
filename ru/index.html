@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcatore для Keenetic</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav aria-label="Язык">
+  <a lang="en" hreflang="en" href="../">English</a>
+  <a lang="it" hreflang="it" href="../it/">Italiano</a>
+  <a lang="ru" hreflang="ru" href="../ru/" aria-current="page">Русский</a>
+</nav>
+<main>
+<h1>Marcatore для Keenetic</h1>
+<p>Marcatore направляет IPv4-трафик клиентов локальной сети на мостах <code>br+</code> по меткам DSCP. Например, для метки 7 создайте в KeeneticOS политику с именем <code>DSCP-7</code>. Подойдёт любой клиент, который выставляет DSCP. Пакет не создаёт VPN и не меняет маршрут по умолчанию.</p>
+<h2>Правила маршрутизации</h2>
+<p>Служба обрабатывает только метки Pool 2 (3, 7, 11, …, 63). DSCP 0 и IPv6 остаются без изменений. Резервные маршруты определяет KeeneticOS. Уберите резервный WAN из политики, если трафик не должен выходить через него.</p>
+<p>При работающих службе и межсетевом экране трафик с меткой без соответствующей политики блокируется, в том числе после её переименования. Если данные RCI прочитать не удалось, блокируется весь Pool 2. Служба проверяет правила каждые пять секунд и при пересборке <code>mangle</code>. До запуска, во время обновления, после остановки или удаления службы блокировка не гарантируется.</p>
+<h2>Требования</h2>
+<p>Нужны локальный RCI на <code>127.0.0.1:79</code> и iptables с <code>mangle</code>, <code>dscp</code>, <code>comment</code>, <code>conntrack</code>, <code>connmark</code>, <code>MARK</code> и <code>CONNMARK</code>. BusyBox, curl и jq установит <code>opkg</code>. Архитектура <code>all</code> означает отсутствие нативных бинарников, а не совместимость со всеми роутерами.</p>
+<h2>Установка</h2>
+<p>Выполните команды в оболочке Entware. Если репозиторий уже подключён, пропустите первую строку. Не устанавливайте пакет поверх ручной версии DSCPMark: она использует те же цепочки и PID-файл. При наличии <code>/opt/etc/dscpmark/lan.sh</code> установка прервётся. Автоматической миграции нет.</p>
+<pre><code>echo 'src/gz marcatore https://marcatore.github.io/packages/keenetic' &gt; /opt/etc/opkg/marcatore.conf
+opkg update &amp;&amp; opkg install marcatore-keenetic
+marcatore diagnose
+marcatore plan</code></pre>
+<p>После установки служба выключена. Сверьте список политик, затем запустите службу и включите автозапуск. Ожидаемый результат — <code>Watcher running</code>.</p>
+<pre><code>marcatore start &amp;&amp; sed -i 's/^ENABLED=0$/ENABLED=1/' /opt/etc/marcatore.conf
+marcatore status</code></pre>
+<h2>Обновление</h2>
+<pre><code>opkg update &amp;&amp; opkg upgrade marcatore-keenetic
+marcatore version
+marcatore status
+marcatore plan</code></pre>
+<h2>Управление службой</h2>
+<p><code>opkg</code> сохраняет локальные изменения в <code>/opt/etc/marcatore.conf</code>. Для остановки и перезапуска используйте <code>marcatore stop</code> и <code>marcatore restart</code>. Для удаления выполните <code>opkg remove marcatore-keenetic</code>.</p>
+</main>
+<footer><a href="../keenetic/Packages">Индекс пакетов</a> · <a href="../keenetic/SHA256SUMS">SHA-256</a></footer>
+</body>
+</html>

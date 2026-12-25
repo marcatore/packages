@@ -1,0 +1,12 @@
+Package: marcatore-keenetic
+Version: 0.1.0-2
+Architecture: all
+Section: net
+Priority: optional
+Depends: busybox, curl, jq
+Maintainer: Marcatore
+Description: Map IPv4 LAN DSCP Pool 2 tags to KeeneticOS routing policies
+Filename: marcatore-keenetic_0.1.0-2_all.ipk
+Size: 5061
+SHA256sum: c53d6c59849a20fd283da2809db5657e09414aa0f70b3143e03b8055622835f0
+

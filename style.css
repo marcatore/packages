@@ -1,0 +1,11 @@
+:root { color-scheme: light dark; }
+body { font: 17px/1.55 system-ui; max-width: 48rem; margin: 5vh auto; padding: 0 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: flex-end; }
+nav a { padding: .35rem .7rem; border-radius: .6rem; font-size: .94rem; }
+nav a:hover, [aria-current] { background: #8882; }
+[aria-current] { font-weight: 600; text-decoration: none; }
+h1, h2 { line-height: 1.2; margin-top: 1.4em; }
+pre { background: #8882; padding: 1rem; border-radius: 12px; overflow: auto; font-size: .88rem; }
+p code { overflow-wrap: anywhere; }
+a { color: inherit; }
+footer { margin-top: 2rem; border-top: 1px solid #8885; padding-top: 1rem; }
