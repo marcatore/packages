@@ -36,10 +36,12 @@ for (const code of document.querySelectorAll('pre > code')) {
     try {
       await navigator.clipboard.writeText(code.textContent);
       icon.innerHTML = checkIcon;
+      status.classList.add('sr-only');
       status.textContent = success;
     } catch {
       window.getSelection().selectAllChildren(code);
       icon.innerHTML = copyIcon;
+      status.classList.remove('sr-only');
       status.textContent = manual;
     }
     clearTimeout(timer);

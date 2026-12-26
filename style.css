@@ -40,7 +40,8 @@ pre { background: #8882; padding: 1rem; border-radius: 12px; overflow: auto; fon
   border-radius: 7px;
   pointer-events: none;
 }
-.snippet [role=status]:not(:empty) { padding: .25rem .6rem; }
+.snippet [role=status]:not(:empty):not(.sr-only) { padding: .25rem .6rem; }
+.snippet .sr-only { width: 0; height: 0; overflow: hidden; }
 @media print { .snippet button, .snippet [role=status] { display: none; } }
 p code { overflow-wrap: anywhere; }
 a { color: inherit; }

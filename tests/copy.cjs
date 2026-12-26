@@ -29,11 +29,16 @@ async function check(browser) {
       await block.evaluate(el => { el.scrollLeft = el.scrollWidth; });
       const box = await button.boundingBox();
       assert.ok(box.x + box.width <= 360 && box.x > 260);
+      const before = await button.screenshot();
       await button.click();
       assert.equal(await page.evaluate(() => window.copied), text);
+      assert.equal(await page.locator('[role=status]:visible').count(), 0, 'No success popup');
+      await page.mouse.move(0, 0);
+      assert.notDeepEqual(await button.screenshot(), before, 'Show a confirmation icon');
     }
     await page.evaluate(() => { window.deny = true; });
     await page.getByRole('button').first().click();
+    assert.equal(await page.locator('[role=status]:visible').count(), 1);
     assert.equal(await page.evaluate(() => getSelection().toString()), await blocks.first().textContent());
     console.log(label, count, 'passed');
   }
