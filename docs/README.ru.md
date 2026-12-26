@@ -1,4 +1,4 @@
-[English](README.md) · [Italiano](README.it.md) · **Русский**
+[English](../README.md) · [Italiano](README.it.md) · **Русский**
 
 # Marcatore для Keenetic
 
@@ -65,7 +65,7 @@ marcatore restart
 opkg remove marcatore-keenetic
 ```
 
-## [Лицензии](LICENSE.md)
+## [Лицензии](../LICENSE.md)
 
-- Код пакета: [MPL 2.0](LICENSES/MPL-2.0.txt)
-- Документация © Marcatore: [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
+- Код пакета: [MPL 2.0](../LICENSES/MPL-2.0.txt)
+- Документация © Marcatore: [CC BY 4.0](../LICENSES/CC-BY-4.0.txt)

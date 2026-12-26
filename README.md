@@ -1,4 +1,4 @@
-**English** · [Italiano](README.it.md) · [Русский](README.ru.md)
+**English** · [Italiano](docs/README.it.md) · [Русский](docs/README.ru.md)
 
 # Marcatore for Keenetic
 

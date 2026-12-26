@@ -1,4 +1,4 @@
-[English](README.md) · **Italiano** · [Русский](README.ru.md)
+[English](../README.md) · **Italiano** · [Русский](README.ru.md)
 
 # Marcatore per Keenetic
 
@@ -65,7 +65,7 @@ Disinstallare il pacchetto
 opkg remove marcatore-keenetic
 ```
 
-## [Licenze](LICENSE.md)
+## [Licenze](../LICENSE.md)
 
-- Codice del pacchetto: [MPL 2.0](LICENSES/MPL-2.0.txt)
-- Documentazione © Marcatore: [CC BY 4.0](LICENSES/CC-BY-4.0.txt)
+- Codice del pacchetto: [MPL 2.0](../LICENSES/MPL-2.0.txt)
+- Documentazione © Marcatore: [CC BY 4.0](../LICENSES/CC-BY-4.0.txt)
